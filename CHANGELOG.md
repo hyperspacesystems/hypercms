@@ -1,5 +1,10 @@
 # hypercms changelog
 
+## [0.13.5] - 2026-12-13
+
+### Changed
+- Updated ecosystem dependencies and package-lock to the latest published versions
+
 ## [0.11.5] - 2026-10-17
 
 ### Changed
