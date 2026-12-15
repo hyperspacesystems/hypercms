@@ -13,6 +13,10 @@ const hyperMorphSource = path.join(workspace, 'hyper-morph', 'src', 'index.js')
 const entry = path.join(root, 'test-node', 'fixtures', 'shared-runtime-entry.js')
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+const until = async (done, ms = 5000) => {
+  const deadline = Date.now() + ms
+  while (!done() && Date.now() < deadline) await wait(20)
+}
 
 async function buildSharedRuntime() {
   const resolvedImporters = []
@@ -199,12 +203,12 @@ test('actual ClayJS hub and HyperUndo use the corrected shared HyperMorph source
     changes.length = 0
     scope.clear()
     document.querySelector('.title').textContent = 'Changed'
-    await wait(180)
+    await until(() => field.value === 'Changed')
     assert.equal(field.value, 'Changed', 'a deliberate authored edit reached the form')
     scope.flush()
     assert.equal(scope.history.length, 1, 'the authored edit produced one undo action')
     scope.undo()
-    await wait(180)
+    await until(() => field.value === 'Hello')
     assert.equal(document.querySelector('.title').textContent, 'Hello')
     assert.equal(field.value, 'Hello', 'undo refreshed the mapped form control')
 
